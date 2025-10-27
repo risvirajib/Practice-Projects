@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mathematics Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="flex justify-center bg-gradient-to-br from-purple-100 via-pink-50 to-white min-h-screen p-10 font-[Poppins]">
+    
+    <!-- Sidebar -->
+    <aside class="w-[23rem] bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-2xl h-fit">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-9 h-9 bg-gradient-to-br from-blue-400 to-purple-500 rounded-md shadow-md"></div>
+        <h2 class="text-3xl font-bold text-purple-700">Subjects</h2>
+      </div>
+
+      <div class="space-y-4">
+        <button class="tab-btn active w-full py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold shadow-md" data-target="algebra">🧮 Algebra</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-purple-100 text-purple-700 font-semibold hover:bg-purple-200" data-target="geometry">📐 Geometry</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-purple-100 text-purple-700 font-semibold hover:bg-purple-200" data-target="trigonometry">📏 Trigonometry</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-purple-100 text-purple-700 font-semibold hover:bg-purple-200" data-target="calculus">📊 Calculus</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-purple-100 text-purple-700 font-semibold hover:bg-purple-200" data-target="statistics">📈 Statistics</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-purple-100 text-purple-700 font-semibold hover:bg-purple-200" data-target="probability">🎲 Probability</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[950px] ml-12">
+      <!-- Algebra -->
+      <div id="algebra" class="quiz-section active">
+        <h1 class="text-4xl font-extrabold text-purple-700 mb-6 text-center flex justify-center items-center gap-2">
+          🧮 Algebra MCQ Test
+        </h1>
+        <div id="algebraQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="algebraScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('algebra')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('algebra')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Geometry -->
+      <div id="geometry" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-purple-700 mb-6 text-center flex justify-center items-center gap-2">
+          📐 Geometry MCQ Test
+        </h1>
+        <div id="geometryQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="geometryScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('geometry')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('geometry')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Trigonometry -->
+      <div id="trigonometry" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-purple-700 mb-6 text-center flex justify-center items-center gap-2">
+          📏 Trigonometry MCQ Test
+        </h1>
+        <div id="trigonometryQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="trigonometryScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('trigonometry')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('trigonometry')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Calculus -->
+      <div id="calculus" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-purple-700 mb-6 text-center flex justify-center items-center gap-2">
+          📊 Calculus MCQ Test
+        </h1>
+        <div id="calculusQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="calculusScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('calculus')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('calculus')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div id="statistics" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-purple-700 mb-6 text-center flex justify-center items-center gap-2">
+          📈 Statistics MCQ Test
+        </h1>
+        <div id="statisticsQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="statisticsScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('statistics')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('statistics')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Probability -->
+      <div id="probability" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-purple-700 mb-6 text-center flex justify-center items-center gap-2">
+          🎲 Probability MCQ Test
+        </h1>
+        <div id="probabilityQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="probabilityScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('probability')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('probability')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const quizzes = {
+        algebra: [
+          { q: "(x + 3)(x + 2) = ?", opts: ["x² + 5x + 6", "x² + 6x + 5", "x² + 3x + 2", "x² + 2x + 3"], ans: "x² + 5x + 6" },
+          { q: "If x = 2, find 3x² + 4x - 5", opts: ["15", "19", "17", "11"], ans: "15" },
+        ],
+        geometry: [
+          { q: "Sum of angles in a triangle?", opts: ["90°", "180°", "270°", "360°"], ans: "180°" },
+          { q: "A right triangle has one angle equal to?", opts: ["30°", "45°", "90°", "120°"], ans: "90°" },
+        ],
+        trigonometry: [
+          { q: "sin(90°) = ?", opts: ["0", "1", "√2/2", "undefined"], ans: "1" },
+          { q: "tan(45°) = ?", opts: ["0", "1", "√3", "∞"], ans: "1" },
+        ],
+        calculus: [
+          { q: "Derivative of x²?", opts: ["2x", "x", "x²", "1"], ans: "2x" },
+          { q: "Integral of 1/x dx?", opts: ["ln|x| + C", "x² + C", "1/x + C", "x + C"], ans: "ln|x| + C" },
+        ],
+        statistics: [
+          { q: "Mean of 5,10,15?", opts: ["5", "10", "15", "20"], ans: "10" },
+          { q: "Mode represents?", opts: ["Average", "Most frequent value", "Sum of data", "Middle value"], ans: "Most frequent value" },
+        ],
+        probability: [
+          { q: "Probability of head in coin toss?", opts: ["0", "1", "1/2", "2"], ans: "1/2" },
+          { q: "Probability of 3 on a die?", opts: ["1/3", "1/2", "1/6", "2/6"], ans: "1/6" },
+        ],
+      };
+
+      const scores = {};
+      const answered = {};
+
+      function createQuiz(subject) {
+        const container = document.getElementById(subject + "Quiz");
+        container.innerHTML = "";
+        quizzes[subject].forEach((mcq, index) => {
+          const div = document.createElement("div");
+          div.className = "bg-purple-50 p-6 rounded-2xl shadow mb-6";
+          div.innerHTML = `
+            <h3 class="text-lg font-semibold mb-3">${index + 1}. ${mcq.q}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${mcq.opts.map(opt => `
+                <button class="option bg-white border-2 border-purple-200 p-3 rounded-lg hover:bg-purple-100 transition"
+                  onclick="checkAnswer('${subject}', ${index}, this, '${mcq.ans}')">${opt}</button>
+              `).join("")}
+            </div>`;
+          container.appendChild(div);
+        });
+        scores[subject] = 0;
+        answered[subject] = new Set();
+      }
+
+      Object.keys(quizzes).forEach(createQuiz);
+
+      function checkAnswer(sub, index, btn, correct) {
+        if (answered[sub].has(index)) return;
+        answered[sub].add(index);
+        const parent = btn.parentElement;
+        const all = parent.querySelectorAll(".option");
+        all.forEach(b => (b.disabled = true));
+        if (btn.textContent.trim() === correct) {
+          btn.classList.add("bg-green-200", "border-green-500");
+          scores[sub]++;
+        } else {
+          btn.classList.add("bg-red-200", "border-red-500");
+          all.forEach(o => {
+            if (o.textContent.trim() === correct)
+              o.classList.add("bg-green-100", "border-green-400");
+          });
+        }
+      }
+
+      function showScore(sub) {
+        document.getElementById(sub + "Score").textContent =
+          `🎯 Your Score: ${scores[sub]} / ${quizzes[sub].length}`;
+      }
+
+      function resetQuiz(sub) {
+        createQuiz(sub);
+        document.getElementById(sub + "Score").textContent = "";
+      }
+
+      const tabs = document.querySelectorAll(".tab-btn");
+      const sections = document.querySelectorAll(".quiz-section");
+      tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => b.classList.remove("active", "bg-gradient-to-r", "from-purple-500", "to-pink-500", "text-white"));
+          btn.classList.add("active", "bg-gradient-to-r", "from-purple-500", "to-pink-500", "text-white");
+          sections.forEach(sec => sec.classList.add("hidden"));
+          document.getElementById(btn.dataset.target).classList.remove("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

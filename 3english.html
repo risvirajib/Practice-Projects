@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>English Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="flex justify-center bg-gradient-to-br from-indigo-100 via-pink-50 to-white min-h-screen p-10 font-[Poppins]">
+    
+    <!-- Sidebar -->
+    <aside class="w-[23rem] bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-2xl h-fit">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-9 h-9 bg-gradient-to-br from-indigo-400 to-pink-500 rounded-md shadow-md"></div>
+        <h2 class="text-3xl font-bold text-indigo-700">English Topics</h2>
+      </div>
+
+      <div class="space-y-4">
+        <button class="tab-btn active w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-semibold shadow-md" data-target="grammar">📘 Grammar</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="vocabulary">📝 Vocabulary</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="tense">⏳ Tense</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="literature">📚 Literature</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="reading">👓 Reading</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="writing">✍️ Writing</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[950px] ml-12">
+      <!-- Grammar -->
+      <div id="grammar" class="quiz-section active">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">📘 Grammar MCQ Test</h1>
+        <div id="grammarQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="grammarScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('grammar')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('grammar')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Vocabulary -->
+      <div id="vocabulary" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">📝 Vocabulary MCQ Test</h1>
+        <div id="vocabularyQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="vocabularyScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('vocabulary')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('vocabulary')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Tense -->
+      <div id="tense" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">⏳ Tense MCQ Test</h1>
+        <div id="tenseQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="tenseScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('tense')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('tense')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Literature -->
+      <div id="literature" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">📚 Literature MCQ Test</h1>
+        <div id="literatureQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="literatureScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('literature')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('literature')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Reading -->
+      <div id="reading" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">👓 Reading MCQ Test</h1>
+        <div id="readingQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="readingScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('reading')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('reading')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <!-- Writing -->
+      <div id="writing" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">✍️ Writing MCQ Test</h1>
+        <div id="writingQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="writingScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('writing')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('writing')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const quizzes = {
+        grammar: [
+          { q: "Choose the correct sentence:", opts: ["He go to school.", "He goes to school.", "He going to school.", "He gone to school."], ans: "He goes to school." },
+          { q: "Identify the verb: She is reading a book.", opts: ["She", "is", "reading", "book"], ans: "reading" },
+        ],
+        vocabulary: [
+          { q: "Synonym of 'Happy'?", opts: ["Sad", "Joyful", "Angry", "Boring"], ans: "Joyful" },
+          { q: "Opposite of 'Brave'?", opts: ["Fearless", "Cowardly", "Bold", "Strong"], ans: "Cowardly" },
+        ],
+        tense: [
+          { q: "He ___ football every Sunday. (play)", opts: ["plays", "played", "is playing", "play"], ans: "plays" },
+          { q: "I ___ my homework now. (do)", opts: ["do", "did", "am doing", "was doing"], ans: "am doing" },
+        ],
+        literature: [
+          { q: "Who wrote 'Romeo and Juliet'?", opts: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"], ans: "William Shakespeare" },
+          { q: "Genre of 'The Hobbit'?", opts: ["Romance", "Fantasy", "Drama", "Non-fiction"], ans: "Fantasy" },
+        ],
+        reading: [
+          { q: "Reading helps improve?", opts: ["Only grammar", "Only speaking", "Vocabulary and comprehension", "Math skills"], ans: "Vocabulary and comprehension" },
+          { q: "Skimming means?", opts: ["Reading quickly for main idea", "Reading word by word", "Memorizing text", "Ignoring content"], ans: "Reading quickly for main idea" },
+        ],
+        writing: [
+          { q: "A paragraph should have:", opts: ["Only one word", "No topic sentence", "Unity and coherence", "Random ideas"], ans: "Unity and coherence" },
+          { q: "Which is a type of essay?", opts: ["Descriptive", "Creative", "Colorful", "Fast"], ans: "Descriptive" },
+        ],
+      };
+
+      const scores = {};
+      const answered = {};
+
+      function createQuiz(subject) {
+        const container = document.getElementById(subject + "Quiz");
+        container.innerHTML = "";
+        quizzes[subject].forEach((mcq, index) => {
+          const div = document.createElement("div");
+          div.className = "bg-indigo-50 p-6 rounded-2xl shadow mb-6";
+          div.innerHTML = `
+            <h3 class="text-lg font-semibold mb-3">${index + 1}. ${mcq.q}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${mcq.opts.map(opt => 
+                `<button class="option bg-white border-2 border-indigo-200 p-3 rounded-lg hover:bg-indigo-100 transition"
+                  onclick="checkAnswer('${subject}', ${index}, this, '${mcq.ans}')">${opt}</button>`
+              ).join("")}
+            </div>`;
+          container.appendChild(div);
+        });
+        scores[subject] = 0;
+        answered[subject] = new Set();
+      }
+
+      Object.keys(quizzes).forEach(createQuiz);
+
+      function checkAnswer(sub, index, btn, correct) {
+        if (answered[sub].has(index)) return;
+        answered[sub].add(index);
+        const parent = btn.parentElement;
+        const all = parent.querySelectorAll(".option");
+        all.forEach(b => (b.disabled = true));
+        if (btn.textContent.trim() === correct) {
+          btn.classList.add("bg-green-200", "border-green-500");
+          scores[sub]++;
+        } else {
+          btn.classList.add("bg-red-200", "border-red-500");
+          all.forEach(o => {
+            if (o.textContent.trim() === correct)
+              o.classList.add("bg-green-100", "border-green-400");
+          });
+        }
+      }
+
+      function showScore(sub) {
+        document.getElementById(sub + "Score").textContent =
+          `🎯 Your Score: ${scores[sub]} / ${quizzes[sub].length}`;
+      }
+
+      function resetQuiz(sub) {
+        createQuiz(sub);
+        document.getElementById(sub + "Score").textContent = "";
+      }
+
+      const tabs = document.querySelectorAll(".tab-btn");
+      const sections = document.querySelectorAll(".quiz-section");
+      tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => b.classList.remove("active", "bg-gradient-to-r", "from-indigo-500", "to-pink-500", "text-white"));
+          btn.classList.add("active", "bg-gradient-to-r", "from-indigo-500", "to-pink-500", "text-white");
+          sections.forEach(sec => sec.classList.add("hidden"));
+          document.getElementById(btn.dataset.target).classList.remove("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICT Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="flex justify-center bg-gradient-to-br from-indigo-100 via-purple-50 to-white min-h-screen p-10 font-[Poppins]">
+    
+    <!-- Sidebar -->
+    <aside class="w-[23rem] bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-2xl h-fit">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-9 h-9 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-md shadow-md"></div>
+        <h2 class="text-3xl font-bold text-indigo-700">ICT Topics</h2>
+      </div>
+
+      <div class="space-y-4">
+        <button class="tab-btn active w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold shadow-md" data-target="hardware">💻 Hardware</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="software">🧠 Software</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="network">🌐 Networking</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="internet">💬 Internet</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="security">🔒 Cyber Security</button>
+        <button class="tab-btn w-full py-3 rounded-2xl bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200" data-target="data">🗂️ Data & Database</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[950px] ml-12">
+      <div id="hardware" class="quiz-section active">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">💻 Hardware MCQ Test</h1>
+        <div id="hardwareQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="hardwareScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('hardware')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('hardware')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <div id="software" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">🧠 Software MCQ Test</h1>
+        <div id="softwareQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="softwareScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('software')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('software')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <div id="network" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">🌐 Networking MCQ Test</h1>
+        <div id="networkQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="networkScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('network')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('network')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <div id="internet" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">💬 Internet MCQ Test</h1>
+        <div id="internetQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="internetScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('internet')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('internet')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <div id="security" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">🔒 Cyber Security MCQ Test</h1>
+        <div id="securityQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="securityScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('security')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('security')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+
+      <div id="data" class="quiz-section hidden">
+        <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">🗂️ Data & Database MCQ Test</h1>
+        <div id="dataQuiz"></div>
+        <div class="text-center mt-8">
+          <p id="dataScore" class="text-lg font-semibold mb-4"></p>
+          <button onclick="showScore('data')" class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 mr-3">✅ Submit</button>
+          <button onclick="resetQuiz('data')" class="bg-gray-300 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-400">🔁 Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const quizzes = {
+        hardware: [
+          { q: "Which device is an input device?", opts: ["Printer", "Monitor", "Keyboard", "Speaker"], ans: "Keyboard" },
+          { q: "CPU stands for?", opts: ["Central Process Unit", "Central Processing Unit", "Control Processing Unit", "Central Program Unit"], ans: "Central Processing Unit" },
+        ],
+        software: [
+          { q: "Which is an operating system?", opts: ["MS Word", "Windows", "Chrome", "PowerPoint"], ans: "Windows" },
+          { q: "Application software is used for?", opts: ["System control", "User tasks", "Hardware management", "Network setup"], ans: "User tasks" },
+        ],
+        network: [
+          { q: "LAN stands for?", opts: ["Local Access Network", "Local Area Network", "Linked Area Network", "Limited Access Network"], ans: "Local Area Network" },
+          { q: "Device used to connect networks?", opts: ["Router", "Keyboard", "Monitor", "CPU"], ans: "Router" },
+        ],
+        internet: [
+          { q: "WWW stands for?", opts: ["World Wide Web", "Web Wide World", "World Web Wide", "Wide Web World"], ans: "World Wide Web" },
+          { q: "HTTP is a type of?", opts: ["Protocol", "Program", "Device", "Software"], ans: "Protocol" },
+        ],
+        security: [
+          { q: "Strong passwords should include?", opts: ["Only letters", "Letters & numbers", "Letters, numbers & symbols", "Only digits"], ans: "Letters, numbers & symbols" },
+          { q: "Firewall is used to?", opts: ["Play games", "Connect networks", "Block unauthorized access", "Increase speed"], ans: "Block unauthorized access" },
+        ],
+        data: [
+          { q: "Database organized in?", opts: ["Tables", "Books", "Images", "Audio files"], ans: "Tables" },
+          { q: "SQL stands for?", opts: ["Simple Query Language", "Structured Query Language", "Standard Quick Language", "System Query Logic"], ans: "Structured Query Language" },
+        ],
+      };
+
+      const scores = {};
+      const answered = {};
+
+      function createQuiz(subject) {
+        const container = document.getElementById(subject + "Quiz");
+        container.innerHTML = "";
+        quizzes[subject].forEach((mcq, index) => {
+          const div = document.createElement("div");
+          div.className = "bg-indigo-50 p-6 rounded-2xl shadow mb-6";
+          div.innerHTML = `
+            <h3 class="text-lg font-semibold mb-3">${index + 1}. ${mcq.q}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${mcq.opts.map(opt => 
+                `<button class="option bg-white border-2 border-indigo-200 p-3 rounded-lg hover:bg-indigo-100 transition"
+                  onclick="checkAnswer('${subject}', ${index}, this, '${mcq.ans}')">${opt}</button>`
+              ).join("")}
+            </div>`;
+          container.appendChild(div);
+        });
+        scores[subject] = 0;
+        answered[subject] = new Set();
+      }
+
+      Object.keys(quizzes).forEach(createQuiz);
+
+      function checkAnswer(sub, index, btn, correct) {
+        if (answered[sub].has(index)) return;
+        answered[sub].add(index);
+        const parent = btn.parentElement;
+        const all = parent.querySelectorAll(".option");
+        all.forEach(b => (b.disabled = true));
+        if (btn.textContent.trim() === correct) {
+          btn.classList.add("bg-green-200", "border-green-500");
+          scores[sub]++;
+        } else {
+          btn.classList.add("bg-red-200", "border-red-500");
+          all.forEach(o => {
+            if (o.textContent.trim() === correct)
+              o.classList.add("bg-green-100", "border-green-400");
+          });
+        }
+      }
+
+      function showScore(sub) {
+        document.getElementById(sub + "Score").textContent =
+          `🎯 Your Score: ${scores[sub]} / ${quizzes[sub].length}`;
+      }
+
+      function resetQuiz(sub) {
+        createQuiz(sub);
+        document.getElementById(sub + "Score").textContent = "";
+      }
+
+      const tabs = document.querySelectorAll(".tab-btn");
+      const sections = document.querySelectorAll(".quiz-section");
+      tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => b.classList.remove("active", "bg-gradient-to-r", "from-indigo-500", "to-purple-500", "text-white"));
+          btn.classList.add("active", "bg-gradient-to-r", "from-indigo-500", "to-purple-500", "text-white");
+          sections.forEach(sec => sec.classList.add("hidden"));
+          document.getElementById(btn.dataset.target).classList.remove("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

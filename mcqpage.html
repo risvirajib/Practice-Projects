@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math MCQ Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gradient-to-br from-indigo-200 via-blue-100 to-white min-h-screen p-6">
+    <a
+      href="math.html"
+      class="text-blue-600 hover:text-blue-800 text-lg font-semibold mb-6 inline-block transition"
+    >
+      ← Back to Mathematics Chapters
+    </a>
+
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-2xl">
+      <h1 class="text-4xl font-extrabold text-indigo-700 mb-6 text-center">
+        🧮 Math MCQ Test
+      </h1>
+      <p class="text-gray-600 text-center mb-8">
+        Select the correct answers below 👇
+      </p>
+
+      <div id="mcqContainer" class="space-y-8"></div>
+
+      <button
+        onclick="resetQuiz()"
+        class="mt-10 block mx-auto bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 font-semibold shadow-md transition"
+      >
+        🔁 Reset Quiz
+      </button>
+    </div>
+
+    <script>
+     
+      const mcqs = [
+        {
+          question: "1️⃣ What is the value of (5 + 3 × 2)?",
+          options: ["11", "16", "10", "12"],
+          answer: "11",
+        },
+        {
+          question: "2️⃣ Simplify: 6² − 4² = ?",
+          options: ["4", "8", "20", "28"],
+          answer: "20",
+        },
+        {
+          question: "3️⃣ The value of π (Pi) is approximately?",
+          options: ["3.14", "3.41", "3.04", "3.24"],
+          answer: "3.14",
+        },
+        {
+          question: "4️⃣ Find the area of a square with side 4 cm.",
+          options: ["8 cm²", "12 cm²", "16 cm²", "20 cm²"],
+          answer: "16 cm²",
+        },
+        {
+          question: "5️⃣ What is 25% of 200?",
+          options: ["25", "40", "50", "100"],
+          answer: "50",
+        },
+      ];
+
+      const container = document.getElementById("mcqContainer");
+
+      
+      mcqs.forEach((mcq, index) => {
+        const div = document.createElement("div");
+        div.className = "bg-indigo-50 p-6 rounded-2xl shadow-md";
+        div.innerHTML = `
+          <h3 class="text-xl font-semibold text-gray-800 mb-4">${mcq.question}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${mcq.options
+              .map(
+                (opt) => `
+              <button
+                class="option bg-white border-2 border-indigo-200 p-3 rounded-lg hover:bg-indigo-100 transition"
+                onclick="checkAnswer(this, '${mcq.answer}')"
+              >
+                ${opt}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+     
+      function checkAnswer(button, correctAnswer) {
+        const parent = button.parentElement;
+        const allOptions = parent.querySelectorAll(".option");
+
+        allOptions.forEach((opt) => {
+          opt.disabled = true; 
+          opt.classList.remove("bg-green-200", "bg-red-200");
+        });
+
+        if (button.textContent.trim() === correctAnswer) {
+          button.classList.add("bg-green-200", "border-green-500");
+        } else {
+          button.classList.add("bg-red-200", "border-red-500");
+        }
+      }
+
+      function resetQuiz() {
+        container.innerHTML = "";
+        mcqs.forEach((mcq, index) => {
+          const div = document.createElement("div");
+          div.className = "bg-indigo-50 p-6 rounded-2xl shadow-md";
+          div.innerHTML = `
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">${mcq.question}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${mcq.options
+                .map(
+                  (opt) => `
+                <button
+                  class="option bg-white border-2 border-indigo-200 p-3 rounded-lg hover:bg-indigo-100 transition"
+                  onclick="checkAnswer(this, '${mcq.answer}')"
+                >
+                  ${opt}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      }
+    </script>
+  </body>
+</html>
